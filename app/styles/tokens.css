@@ -13,6 +13,9 @@
   --color-paper-light: #f4eedf;
   --color-paper-edge: #b7a180;
   --color-error: #f0a6a6;
+  --color-ticket-background: #221725;
+  --color-ticket-ink: #f2c1ae;
+  --color-ticket-muted: #d1c5d1;
   --section-blend-distance: clamp(4rem, 14svh, 9rem);
   --section-atmosphere-mask: linear-gradient(
     to bottom,

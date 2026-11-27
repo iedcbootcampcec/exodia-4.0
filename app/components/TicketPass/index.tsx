@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import qrcode from "qrcode-generator";
+import { exodiaMarkPath } from "@/app/content/brand-mark";
+import { organizers } from "@/app/content/organizers";
 import { formatRupees, yearLabels } from "@/app/lib/registration";
+import { createTicketQr } from "@/app/lib/ticket-qr";
 import type { TicketPassProps } from "./TicketPass.types";
 import styles from "./TicketPass.module.css";
 
@@ -9,26 +11,19 @@ export default function TicketPass({
   ticket,
   exportImage = false,
 }: TicketPassProps) {
-  const code = qrcode(0, "M");
-  // Staff validate this reference against D1. The private ticket token stays private.
-  code.addData(ticket.reference, "Alphanumeric");
-  code.make();
-  const modules = code.getModuleCount();
-  const cells: string[] = [];
+  const qr = createTicketQr(ticket.reference);
+  const forumOrder = [organizers[1], organizers[0], organizers[2]];
   const nameStyle = {
     "--name-size":
-      ticket.name.length > 45
-        ? "2.2cqi"
-        : ticket.name.length > 26
-          ? "2.75cqi"
-          : "3.5cqi",
+      ticket.name.length > 65
+        ? "1.75cqi"
+        : ticket.name.length > 45
+          ? "2.2cqi"
+          : ticket.name.length > 26
+            ? "2.75cqi"
+            : "3.4cqi",
+    "--college-size": ticket.college.length > 80 ? "0.85cqi" : "1.05cqi",
   } as CSSProperties;
-  for (let row = 0; row < modules; row++) {
-    for (let column = 0; column < modules; column++) {
-      if (code.isDark(row, column))
-        cells.push(`M${column + 4},${row + 4}h1v1h-1z`);
-    }
-  }
 
   return (
     <div className={styles.frame}>
@@ -36,18 +31,29 @@ export default function TicketPass({
         className={styles.ticket}
         aria-label={`Exodia student pass for ${ticket.name}`}
       >
+        <Image
+          className={styles.artwork}
+          src="/images/ticket/ticket-artwork.png"
+          alt=""
+          width={2001}
+          height={786}
+          unoptimized
+          loading={exportImage ? "lazy" : "eager"}
+          draggable={false}
+          aria-hidden="true"
+        />
         <div className={styles.main}>
-          <div className={styles.scenery} aria-hidden="true">
-            <div className={styles.moon}>
-              <Image
-                src="/images/hero/parallax-moon.png"
-                alt=""
-                fill
-                sizes={exportImage ? "640px" : "(max-width: 600px) 90px, 280px"}
-                loading={exportImage ? "lazy" : "eager"}
-              />
-            </div>
-          </div>
+          <Image
+            className={styles.moon}
+            src="/images/ticket/ticket-moon.svg"
+            alt=""
+            width={346}
+            height={346}
+            unoptimized
+            loading={exportImage ? "lazy" : "eager"}
+            draggable={false}
+            aria-hidden="true"
+          />
           <header className={styles.header}>
             <div className={styles.wordmark}>
               <Image
@@ -63,9 +69,9 @@ export default function TicketPass({
               All Kerala Technical Learning Gala
             </p>
           </header>
-          <div className={styles.identity}>
+          <div className={styles.identity} style={nameStyle}>
             <span className={styles.eyebrow}>Participant pass</span>
-            <h2 style={nameStyle}>{ticket.name}</h2>
+            <h2>{ticket.name}</h2>
             <p>
               {ticket.college}
               <span className={styles.year}>{yearLabels[ticket.year]}</span>
@@ -82,25 +88,57 @@ export default function TicketPass({
                 <strong>{formatRupees(ticket.amount)}</strong>
               </div>
             </div>
-            <p className={styles.motto}>The castle awaits. Magic awakens.</p>
           </footer>
+          <section className={styles.forums} aria-label="Organised by">
+            <span>Organised by</span>
+            <div className={styles.forumLogos}>
+              {forumOrder.map((forum) => (
+                <Image
+                  key={forum.id}
+                  src={forum.logo}
+                  alt={forum.name}
+                  width={forum.width}
+                  height={forum.height}
+                  unoptimized
+                  loading={exportImage ? "lazy" : "eager"}
+                />
+              ))}
+            </div>
+          </section>
         </div>
         <aside className={styles.stub} aria-label="Admission details">
           <span className={styles.admit}>Admit one</span>
           <div className={styles.scan}>
             <svg
               className={styles.qr}
-              viewBox={`0 0 ${modules + 8} ${modules + 8}`}
+              viewBox={`0 0 ${qr.size} ${qr.size}`}
               role="img"
               aria-label={`Admission QR code: ${ticket.reference}`}
-              shapeRendering="crispEdges"
+              shapeRendering="geometricPrecision"
             >
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--color-paper-light)"
+              <g fill="currentColor">
+                <path d={qr.cells} />
+                {qr.finders.map((path) => (
+                  <path key={path} d={path} fillRule="evenodd" />
+                ))}
+              </g>
+              <circle
+                cx={qr.center}
+                cy={qr.center}
+                r={qr.badgeRadius}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={0.18}
               />
-              <path d={cells.join("")} fill="currentColor" />
+              <svg
+                x={qr.center - qr.logoSize / 2}
+                y={qr.center - qr.logoSize / 2}
+                width={qr.logoSize}
+                height={qr.logoSize}
+                viewBox="0 0 346 346"
+              >
+                <path d={exodiaMarkPath} fill="currentColor" />
+              </svg>
             </svg>
             <span>Scan at entry</span>
           </div>
@@ -113,9 +151,6 @@ export default function TicketPass({
               <wbr />
               {ticket.reference.slice(12)}
             </strong>
-          </div>
-          <div className={styles.stubEnd} aria-hidden="true">
-            <span />✦<span />
           </div>
         </aside>
       </article>
