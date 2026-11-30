@@ -20,7 +20,7 @@ export default function Glimpses() {
         <h2 className={styles.heading} id="glimpses-heading">
           Glimpses<span>.</span>
         </h2>
-        <p className={styles.subtitle}>Moments from previous editions.</p>
+        <p className={styles.subtitle}>Moments from Exodia 3.0.</p>
       </header>
       <GlimpsesGallery photos={glimpses} />
     </section>

@@ -89,15 +89,17 @@ export default function GlimpsesGallery({ photos }: GlimpsesGalleryProps) {
                     aria-label={`${String(index + 1).padStart(2, "0")} ${photo.title}. Open photo ${index + 1} of ${photos.length}`}
                   >
                     <figure className={styles.photo}>
-                      <Image
-                        className={styles.thumbnail}
-                        src={photo.thumbnail}
-                        alt={photo.alt}
-                        fill
-                        sizes="(min-width: 900px) 400px, (min-width: 433px) 320px, 74vw"
-                        loading="lazy"
-                        draggable={false}
-                      />
+                      <div className={styles.imageFrame}>
+                        <Image
+                          className={styles.thumbnail}
+                          src={photo.thumbnail}
+                          alt={photo.alt}
+                          fill
+                          sizes="(min-width: 900px) 400px, (min-width: 433px) 320px, 74vw"
+                          loading="lazy"
+                          draggable={false}
+                        />
+                      </div>
                       <figcaption className={styles.caption}>
                         <span className={styles.photoNumber}>
                           {String(index + 1).padStart(2, "0")}

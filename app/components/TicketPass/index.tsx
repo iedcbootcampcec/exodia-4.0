@@ -70,7 +70,9 @@ export default function TicketPass({
             </p>
           </header>
           <div className={styles.identity} style={nameStyle}>
-            <span className={styles.eyebrow}>Participant pass</span>
+            <span className={styles.eyebrow}>
+              Participant pass · Day 1 + Day 2
+            </span>
             <h2>{ticket.name}</h2>
             <p>
               {ticket.college}
@@ -107,7 +109,7 @@ export default function TicketPass({
           </section>
         </div>
         <aside className={styles.stub} aria-label="Admission details">
-          <span className={styles.admit}>Admit one</span>
+          <span className={styles.admit}>Admit one · Both days</span>
           <div className={styles.scan}>
             <svg
               className={styles.qr}
@@ -140,7 +142,7 @@ export default function TicketPass({
                 <path d={exodiaMarkPath} fill="currentColor" />
               </svg>
             </svg>
-            <span>Scan at entry</span>
+            <span>Scan each day · Same QR</span>
           </div>
           <div className={styles.reference}>
             <span>Registration</span>

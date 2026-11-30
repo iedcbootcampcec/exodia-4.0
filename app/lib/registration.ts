@@ -52,6 +52,7 @@ export type EmailVerification = {
   verified?: boolean;
 };
 export type TicketDetails = {
+  validDays: readonly [1, 2];
   reference: string;
   name: string;
   college: string;

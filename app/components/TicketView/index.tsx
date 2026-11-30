@@ -6,6 +6,7 @@ import TicketPass from "@/app/components/TicketPass";
 import TicketLookup from "@/app/components/TicketLookup";
 import type { TicketDetails } from "@/app/lib/registration";
 import type { RecoveredTicket } from "@/app/lib/ticket-lookup";
+import { ticketAdmissionNote } from "@/app/lib/ticket-policy";
 import styles from "./TicketView.module.css";
 
 export default function TicketView({ apiUrl }: { apiUrl: string }) {
@@ -214,7 +215,7 @@ export default function TicketView({ apiUrl }: { apiUrl: string }) {
             <p>Swipe or scroll across to see your whole pass.</p>
           </dialog>
           <p className={styles.help}>
-            Bring this pass to entry. Your private ticket link is in your
+            {ticketAdmissionNote} Your private ticket link is in your
             confirmation email. Schedule and venue details will be shared by the
             Exodia team.
           </p>
