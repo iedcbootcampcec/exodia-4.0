@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Exodia '27'",
   description:
     "Exodia 4.0 returns this January. Discover the All Kerala Technical Learning Gala, where curiosity becomes creation.",
-  url: "https://exodiacec.in",
+  url: "https://exodiacec.live",
   locale: "en_IN",
   themeColor: "#0d0c1a",
   socialImage: {

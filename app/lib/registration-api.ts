@@ -1,4 +1,4 @@
-const productionApi = "https://api.exodiacec.in";
+const productionApi = "https://api.exodiacec.live";
 const configuredApi =
   process.env.NEXT_PUBLIC_REGISTRATION_API_URL ?? productionApi;
 const configuredUrl = new URL(configuredApi);
