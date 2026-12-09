@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "planning/**",
     ".wrangler/**",
     "worker/.wrangler/**",
+    "worker/worker-configuration.d.ts",
   ]),
 ]);
 

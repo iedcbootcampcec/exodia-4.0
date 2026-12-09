@@ -1,0 +1,300 @@
+.page {
+  --form-line: color-mix(in srgb, var(--color-text) 15%, transparent);
+  --form-muted: var(--color-text-muted);
+  min-height: 100svh;
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 50%
+    ),
+    var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1180px;
+  margin: auto;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--form-line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.brand > span {
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+}
+.brand small {
+  font-family: var(--font-body);
+  font-size: var(--font-size-caption);
+}
+.back {
+  color: var(--form-muted);
+  text-decoration: none;
+  font-size: var(--font-size-caption);
+  padding: 0.65rem 0;
+}
+.main {
+  width: min(100%, 860px);
+  margin: auto;
+  padding: 2.5rem 1rem;
+}
+
+.introp {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.intro {
+  margin-bottom: 1.75rem;
+}
+.eyebrow,
+.formHeading > span {
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+}
+.intro h1 {
+  /* margin: 1rem 0; */
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 7vw, 3.7rem);
+  text-align: center;
+  line-height: 1.12;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+.intro h1 span {
+  color: var(--color-gold);
+}
+.intro > p:last-of-type {
+  max-width: 55ch;
+  color: var(--form-muted);
+  font-size: var(--font-size-label);
+  line-height: 1.85;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--form-line);
+  color: var(--color-cameo);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.panel {
+  border: 1px solid var(--form-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-cinder) 94%, transparent);
+  box-shadow: 0 15px 65px color-mix(in srgb, var(--color-void) 20%, transparent);
+  padding: 1.4rem;
+}
+.formHeading {
+  margin-bottom: 1.8rem;
+}
+.formHeading h2,
+.success h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  font-weight: 450;
+  margin: 0.7rem 0;
+}
+.formHeading p,
+.success > p:not(.eyebrow) {
+  color: var(--form-muted);
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem;
+  border: 1px solid var(--form-line);
+  border-radius: 0.5rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+}
+.field :is(input, textarea)::placeholder {
+  color: var(--form-muted);
+  opacity: 0.75;
+}
+.field textarea {
+  resize: vertical;
+}
+.field small {
+  color: var(--form-muted);
+  font-size: 0.65rem;
+}
+.fieldError {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-error);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.fullWidth {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.consent {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  color: var(--form-muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  cursor: pointer;
+}
+.consent input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--color-gold);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--form-line);
+}
+.actions p {
+  color: var(--form-muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-cinder);
+  font: 500 0.8rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary:hover {
+  background: var(--color-paper);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.error {
+  padding: 1rem;
+  margin-bottom: 1.3rem;
+  border: 1px solid var(--color-error);
+  border-radius: 0.5rem;
+  color: var(--color-error);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.error ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.error a {
+  color: inherit;
+}
+.success {
+  text-align: center;
+  padding: 2rem 0;
+}
+.success > p {
+  max-width: 48ch;
+  margin: 0.7rem auto 1.5rem;
+}
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: var(--color-gold);
+  font-size: 2rem;
+}
+.footnote {
+  text-align: center;
+  color: var(--form-muted);
+  font-size: 0.7rem;
+  margin-top: 1.5rem;
+  line-height: 1.8;
+}
+.srOnly,
+.skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 1rem;
+  background: var(--color-paper);
+  color: var(--color-cinder);
+  z-index: 20;
+}
+@media (min-width: 640px) {
+  .main {
+    padding: 3.5rem 1.5rem;
+  }
+  .panel {
+    padding: 2.25rem;
+  }
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

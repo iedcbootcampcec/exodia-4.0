@@ -657,7 +657,7 @@
     padding-top: 1rem;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .header {
     padding: 2.3rem 4rem 0;
   }
