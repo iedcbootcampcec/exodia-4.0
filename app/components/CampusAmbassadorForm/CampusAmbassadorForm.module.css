@@ -245,6 +245,13 @@
   max-width: 48ch;
   margin: 0.7rem auto 1.5rem;
 }
+.successActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
 .seal {
   display: inline-grid;
   place-items: center;

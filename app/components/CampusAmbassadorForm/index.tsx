@@ -154,11 +154,21 @@ export default function CampusAmbassadorForm({
                 Thank you for raising your hand. The Exodia team will review
                 your application and contact you using the details you shared.
               </p>
-              {showSiteLink && (
-                <Link className={styles.primary} href="/">
-                  Explore Exodia ↗
-                </Link>
-              )}
+              <div className={styles.successActions}>
+                <a
+                  className={styles.primary}
+                  href="https://chat.whatsapp.com/Iw9yuLWwwbOKG6DiByBxe0?s=cl&p=i&iam=2"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Join WhatsApp group
+                </a>
+                {showSiteLink && (
+                  <Link className={styles.back} href="/">
+                    Explore Exodia ↗
+                  </Link>
+                )}
+              </div>
             </div>
           ) : (
             <form onSubmit={(event) => void submit(event)} noValidate>
