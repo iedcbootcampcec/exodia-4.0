@@ -11,6 +11,7 @@ import {
   type StudentDetails,
 } from "@/app/lib/registration";
 import type { RazorpayResult } from "./RegistrationForm.types";
+import { normalizeAmbassadorCode } from "@/app/lib/ambassador-code";
 
 const emptyStudent: StudentDetails = {
   name: "",
@@ -60,6 +61,7 @@ export default function useRegistrationForm(apiUrl: string) {
   const [verifiedEmail, setVerifiedEmail] = useState("");
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
+  const [ambassadorCode, setAmbassadorCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [scriptReady, setScriptReady] = useState(false);
   const [scriptFailed, setScriptFailed] = useState(false);
@@ -466,6 +468,7 @@ export default function useRegistrationForm(apiUrl: string) {
         expectedAmount: amount,
         idempotencyKey: active.key,
         verificationId: verification?.verificationId,
+        ambassadorCode: normalizeAmbassadorCode(ambassadorCode),
       });
       active.registrationId = result.registrationId;
       saveSession(active);
@@ -481,7 +484,7 @@ export default function useRegistrationForm(apiUrl: string) {
       );
       if (
         error instanceof RequestError &&
-        [400, 409, 415].includes(error.status)
+        [400, 409, 415, 422].includes(error.status)
       ) {
         if (error.fields) {
           setErrors(error.fields);
@@ -535,6 +538,7 @@ export default function useRegistrationForm(apiUrl: string) {
     setVerifiedEmail("");
     setCode("");
     setCodeError("");
+    setAmbassadorCode("");
     setStudent(emptyStudent);
     setStep(0);
     setErrors({});
@@ -555,6 +559,8 @@ export default function useRegistrationForm(apiUrl: string) {
     setCode,
     codeError,
     setCodeError,
+    ambassadorCode,
+    setAmbassadorCode,
     emailVerified:
       verifiedEmail === normalizeStudent(student).email &&
       !!verification?.verified,

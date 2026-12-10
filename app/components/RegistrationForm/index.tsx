@@ -14,6 +14,7 @@ import {
   type StudentDetails,
 } from "@/app/lib/registration";
 import useRegistrationForm from "./useRegistrationForm";
+import { ambassadorCodeMaxLength } from "@/app/lib/ambassador-code";
 import styles from "./RegistrationForm.module.css";
 
 const labels: Record<keyof StudentDetails, string> = {
@@ -566,6 +567,21 @@ export default function RegistrationForm({ apiUrl }: { apiUrl: string }) {
                   </form>
                 )}
               </section>
+              <label className={styles.field} htmlFor="ambassador-code">
+                <span>Ambassador code (optional)</span>
+                <input
+                  id="ambassador-code"
+                  value={form.ambassadorCode}
+                  maxLength={ambassadorCodeMaxLength}
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="e.g. SARIN27"
+                  disabled={form.busy}
+                  onChange={(event) =>
+                    form.setAmbassadorCode(event.target.value)
+                  }
+                />
+              </label>
               <div className={styles.total}>
                 <div className={styles.reviewTitle}>
                   <span>YOUR STUDENT PASS</span>

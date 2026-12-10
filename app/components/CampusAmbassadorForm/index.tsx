@@ -154,6 +154,7 @@ export default function CampusAmbassadorForm({
                 Thank you for raising your hand. The Exodia team will review
                 your application and contact you using the details you shared.
               </p>
+              <p>Check your email for your ambassador code.</p>
               <div className={styles.successActions}>
                 <a
                   className={styles.primary}
