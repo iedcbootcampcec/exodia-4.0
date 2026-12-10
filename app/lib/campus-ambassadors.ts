@@ -1,4 +1,6 @@
 export const ambassadorYears = ["1st", "2nd", "3rd", "4th"] as const;
+export const ambassadorWhatsAppUrl =
+  "https://chat.whatsapp.com/Iw9yuLWwwbOKG6DiByBxe0?s=cl&p=i&iam=2";
 export type AmbassadorApplication = {
   name: string;
   email: string;

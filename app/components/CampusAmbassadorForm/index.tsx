@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import CollegeAutocomplete from "@/app/components/CollegeAutocomplete";
 import {
   ambassadorYears,
+  ambassadorWhatsAppUrl,
   normalizeApplication,
   validateApplication,
   type AmbassadorApplication,
@@ -158,7 +159,7 @@ export default function CampusAmbassadorForm({
               <div className={styles.successActions}>
                 <a
                   className={styles.primary}
-                  href="https://chat.whatsapp.com/Iw9yuLWwwbOKG6DiByBxe0?s=cl&p=i&iam=2"
+                  href={ambassadorWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
