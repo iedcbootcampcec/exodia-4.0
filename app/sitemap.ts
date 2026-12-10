@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { ambassadorOnly } from "@/app/lib/launch-mode";
+import { isAmbassadorOnly } from "@/app/lib/launch-mode";
 import { siteConfig } from "@/app/lib/site-config";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ambassadorOnly
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const paths = (await isAmbassadorOnly())
     ? ["/campus-ambassadors"]
     : ["/", "/campus-ambassadors"];
   return paths.map((path) => ({

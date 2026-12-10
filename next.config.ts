@@ -1,16 +1,6 @@
 import type { NextConfig } from "next";
-import { ambassadorOnly } from "./app/lib/launch-mode";
 
 const nextConfig: NextConfig = {
-  redirects() {
-    if (!ambassadorOnly) return [];
-
-    return ["/", "/register", "/ticket"].map((source) => ({
-      source,
-      destination: "/campus-ambassadors",
-      permanent: false,
-    }));
-  },
   headers() {
     const headers = [
       { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
