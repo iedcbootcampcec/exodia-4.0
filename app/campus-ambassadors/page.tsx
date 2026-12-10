@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CampusAmbassadorForm from "@/app/components/CampusAmbassadorForm";
+import { ambassadorOnly } from "@/app/lib/launch-mode";
 import { registrationApiUrl } from "@/app/lib/registration-api";
 
 export const metadata: Metadata = {
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function CampusAmbassadorsPage() {
-  return <CampusAmbassadorForm apiUrl={registrationApiUrl} />;
+  return (
+    <CampusAmbassadorForm
+      apiUrl={registrationApiUrl}
+      showSiteLink={!ambassadorOnly}
+    />
+  );
 }

@@ -22,7 +22,13 @@ const initial: AmbassadorApplication = {
   consent: false,
 };
 
-export default function CampusAmbassadorForm({ apiUrl }: { apiUrl: string }) {
+export default function CampusAmbassadorForm({
+  apiUrl,
+  showSiteLink,
+}: {
+  apiUrl: string;
+  showSiteLink: boolean;
+}) {
   const [application, setApplication] = useState(initial);
   const [errors, setErrors] = useState<AmbassadorErrors>({});
   const [busy, setBusy] = useState(false);
@@ -148,9 +154,11 @@ export default function CampusAmbassadorForm({ apiUrl }: { apiUrl: string }) {
                 Thank you for raising your hand. The Exodia team will review
                 your application and contact you using the details you shared.
               </p>
-              <Link className={styles.primary} href="/">
-                Explore Exodia ↗
-              </Link>
+              {showSiteLink && (
+                <Link className={styles.primary} href="/">
+                  Explore Exodia ↗
+                </Link>
+              )}
             </div>
           ) : (
             <form onSubmit={(event) => void submit(event)} noValidate>
