@@ -567,21 +567,66 @@ export default function RegistrationForm({ apiUrl }: { apiUrl: string }) {
                   </form>
                 )}
               </section>
-              <label className={styles.field} htmlFor="ambassador-code">
-                <span>Ambassador code (optional)</span>
-                <input
-                  id="ambassador-code"
-                  value={form.ambassadorCode}
-                  maxLength={ambassadorCodeMaxLength}
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                  placeholder="e.g. SARIN27"
-                  disabled={form.busy}
-                  onChange={(event) =>
-                    form.setAmbassadorCode(event.target.value)
-                  }
-                />
-              </label>
+              <div className={styles.fields}>
+                {form.catalogue?.earlyBird && (
+                  <div className={styles.field}>
+                    <label htmlFor="early-bird-code">
+                      Early-bird code (optional)
+                    </label>
+                    <input
+                      id="early-bird-code"
+                      value={form.earlyBirdCode}
+                      maxLength={32}
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      aria-invalid={!!form.earlyBirdError}
+                      aria-describedby="early-bird-hint early-bird-error"
+                      disabled={form.busy}
+                      onChange={(event) =>
+                        form.setEarlyBirdCode(event.target.value)
+                      }
+                    />
+                    <span id="early-bird-hint" className={styles.fieldHint}>
+                      {form.catalogue.earlyBird.exhausted
+                        ? "Early-bird tickets are sold out."
+                        : `${form.catalogue.earlyBird.code} gives ${formatRupees(form.catalogue.earlyBird.discount)} off the first ${form.catalogue.earlyBird.limit} tickets redeemed with the code.`}
+                    </span>
+                    <span
+                      id="early-bird-error"
+                      className={styles.fieldError}
+                      aria-live="polite"
+                    >
+                      {form.earlyBirdError}
+                    </span>
+                    {form.earlyBirdError &&
+                      !form.catalogue.earlyBird.exhausted &&
+                      form.catalogue.earlyBird.remaining === 0 && (
+                        <button
+                          className={styles.textButton}
+                          type="button"
+                          disabled={form.busy}
+                          onClick={() => void form.loadCatalogue()}
+                        >
+                          Check early-bird availability
+                        </button>
+                      )}
+                  </div>
+                )}
+                <label className={styles.field} htmlFor="ambassador-code">
+                  <span>Campus ambassador code (optional)</span>
+                  <input
+                    id="ambassador-code"
+                    value={form.ambassadorCode}
+                    maxLength={ambassadorCodeMaxLength}
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    disabled={form.busy}
+                    onChange={(event) =>
+                      form.setAmbassadorCode(event.target.value)
+                    }
+                  />
+                </label>
+              </div>
               <div className={styles.total}>
                 <div className={styles.reviewTitle}>
                   <span>YOUR STUDENT PASS</span>
@@ -596,12 +641,25 @@ export default function RegistrationForm({ apiUrl }: { apiUrl: string }) {
                 </div>
                 <h3>{stackTitle}</h3>
                 <p>One student · One learning stack</p>
-                <div className={styles.totalPrice}>
+                {form.discount > 0 && (
+                  <dl className={styles.priceBreakdown}>
+                    <div>
+                      <dt>Standard ticket</dt>
+                      <dd>{formatRupees(form.baseAmount)}</dd>
+                    </div>
+                    <div>
+                      <dt>Early-bird discount</dt>
+                      <dd>−{formatRupees(form.discount)}</dd>
+                    </div>
+                  </dl>
+                )}
+                <div className={styles.totalPrice} aria-live="polite">
                   <span>Total payable</span>
                   <strong>{formatRupees(form.amount)}</strong>
                 </div>
               </div>
               {form.emailVerified &&
+                !form.earlyBirdError &&
                 (!form.catalogue?.salesOpen || !form.canPay) && (
                   <p className={styles.notice} role="status">
                     {form.scriptFailed

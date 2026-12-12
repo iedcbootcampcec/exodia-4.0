@@ -35,6 +35,7 @@ class RequestError extends Error {
     message: string,
     public status: number,
     public fields?: FieldErrors,
+    public code?: string,
   ) {
     super(message);
   }
@@ -62,6 +63,7 @@ export default function useRegistrationForm(apiUrl: string) {
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
   const [ambassadorCode, setAmbassadorCode] = useState("");
+  const [earlyBirdCode, setEarlyBirdCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [scriptReady, setScriptReady] = useState(false);
   const [scriptFailed, setScriptFailed] = useState(false);
@@ -103,6 +105,7 @@ export default function useRegistrationForm(apiUrl: string) {
           result.error ?? "Please try again shortly.",
           response.status,
           result.fields,
+          result.code,
         );
       return result as T;
     },
@@ -376,10 +379,28 @@ export default function useRegistrationForm(apiUrl: string) {
   const selectedStack = catalogue?.stacks.find(
     (stack) => stack.id === student.stackId,
   );
-  const amount = selectedStack?.amount ?? registrationPrice;
+  const baseAmount = selectedStack?.amount ?? registrationPrice;
+  const offer = catalogue?.earlyBird;
+  const promoCode = earlyBirdCode.trim().toUpperCase();
+  let earlyBirdError = "";
+  let discount = 0;
+  if (promoCode) {
+    if (!offer || promoCode !== offer.code) {
+      earlyBirdError =
+        "Enter a valid early-bird code, or remove it to continue.";
+    } else if (!offer.remaining) {
+      earlyBirdError = offer.exhausted
+        ? "Early-bird tickets are sold out. Remove the code to continue."
+        : "All early-bird tickets are currently reserved. Check again or remove the code.";
+    } else {
+      discount = offer.discount;
+    }
+  }
+  const amount = baseAmount - discount;
   const canPay =
     !!catalogue?.salesOpen &&
     !!selectedStack?.available &&
+    !earlyBirdError &&
     scriptReady &&
     verifiedEmail === normalizeStudent(student).email &&
     !!verification?.verified;
@@ -469,12 +490,16 @@ export default function useRegistrationForm(apiUrl: string) {
         idempotencyKey: active.key,
         verificationId: verification?.verificationId,
         ambassadorCode: normalizeAmbassadorCode(ambassadorCode),
+        earlyBirdCode: promoCode,
       });
       active.registrationId = result.registrationId;
       saveSession(active);
       setCheckout(result);
       setStep(3);
-      if (result.status === "pending_payment") openCheckout(result);
+      if (result.status === "pending_payment") {
+        if (result.amount === amount) openCheckout(result);
+        else setMessage("Review the saved total before resuming payment.");
+      }
       return true;
     } catch (error) {
       setMessage(
@@ -486,6 +511,11 @@ export default function useRegistrationForm(apiUrl: string) {
         error instanceof RequestError &&
         [400, 409, 415, 422].includes(error.status)
       ) {
+        if (error.code === "early_bird_unavailable") {
+          setEarlyBirdCode("");
+          active.checkoutStarted = false;
+          saveSession(active);
+        }
         if (error.fields) {
           setErrors(error.fields);
           setStep(
@@ -539,6 +569,7 @@ export default function useRegistrationForm(apiUrl: string) {
     setCode("");
     setCodeError("");
     setAmbassadorCode("");
+    setEarlyBirdCode("");
     setStudent(emptyStudent);
     setStep(0);
     setErrors({});
@@ -561,6 +592,10 @@ export default function useRegistrationForm(apiUrl: string) {
     setCodeError,
     ambassadorCode,
     setAmbassadorCode,
+    earlyBirdCode,
+    setEarlyBirdCode,
+    earlyBirdError,
+    loadCatalogue,
     emailVerified:
       verifiedEmail === normalizeStudent(student).email &&
       !!verification?.verified,
@@ -573,6 +608,8 @@ export default function useRegistrationForm(apiUrl: string) {
     headingRef,
     errorRef,
     amount,
+    baseAmount,
+    discount,
     canPay,
     update,
     continueDetails,

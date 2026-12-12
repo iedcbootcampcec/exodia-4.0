@@ -1,7 +1,7 @@
 import { stacks } from "@/app/content/stacks";
 
 // Display fallback only. The Worker owns the amount used for orders and verification.
-export const registrationPrice = 79_900;
+export const registrationPrice = 74_900;
 export const studyYears = ["1", "2", "3", "4"] as const;
 export const yearLabels: Record<string, string> = {
   "1": "1st year",
@@ -28,6 +28,13 @@ export type Catalogue = {
   emailReady: boolean;
   salesOpen: boolean;
   message: string;
+  earlyBird?: {
+    code: string;
+    discount: number;
+    limit: number;
+    remaining: number;
+    exhausted: boolean;
+  };
   stacks: { id: string; title: string; amount: number; available: boolean }[];
 };
 export type Checkout = {

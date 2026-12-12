@@ -375,7 +375,7 @@
   min-width: 0;
 }
 
-.field > span:first-child,
+.field > :is(label, span:first-child),
 .choiceField legend,
 .stackField legend {
   font-size: var(--font-size-label);
@@ -413,11 +413,19 @@
   border-color: var(--color-error);
 }
 
+.fieldHint,
 .fieldError {
   display: block;
   font-size: var(--font-size-caption);
-  color: var(--color-error);
   line-height: 1.6;
+}
+
+.fieldHint {
+  color: var(--form-muted);
+}
+
+.fieldError {
+  color: var(--color-error);
 }
 
 .fieldError:empty {
@@ -776,6 +784,24 @@
 .total > p {
   color: var(--form-muted);
   font-size: var(--font-size-label);
+}
+
+.priceBreakdown {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0 0;
+  color: var(--form-muted);
+  font-size: var(--font-size-label);
+}
+
+.priceBreakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.priceBreakdown dd {
+  margin: 0;
 }
 
 .totalPrice {

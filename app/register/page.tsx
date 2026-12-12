@@ -5,7 +5,7 @@ import { registrationApiUrl } from "@/app/lib/registration-api";
 export const metadata: Metadata = {
   title: "Student registration",
   description:
-    "Choose your learning stack and register for Exodia 4.0. ₹799 per student, for one stack.",
+    "Choose your learning stack and register for Exodia 4.0. The standard ticket is ₹749 per student.",
   alternates: { canonical: "/register" },
   robots: { index: false, follow: true },
 };
