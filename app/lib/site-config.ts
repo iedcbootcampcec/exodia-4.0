@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Exodia 4.0",
   title: "Exodia '27'",
   description:
-    "Exodia 4.0 returns this January. Discover the All Kerala Technical Learning Gala, where curiosity becomes creation.",
+    "Join Exodia 4.0, the All Kerala Technical Learning Gala, on 6 and 7 February 2027 at College of Engineering Chengannur.",
   url: "https://exodiacec.live",
   locale: "en_IN",
   themeColor: "#0d0c1a",
@@ -11,6 +11,6 @@ export const siteConfig = {
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Exodia 4.0 in peach and lavender lettering against a moonlit castle, returning this January.",
+    alt: "Exodia 4.0 in peach and lavender lettering against a moonlit castle, on 6 and 7 February 2027.",
   },
 } as const;

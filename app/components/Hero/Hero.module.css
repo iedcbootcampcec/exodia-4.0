@@ -102,6 +102,12 @@
   letter-spacing: 0.11em;
   text-wrap: balance;
 }
+.eventDate {
+  margin: 0.35rem auto 0;
+  color: var(--color-paper-light);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
 
 /* HeroScenery */
 .landscape {

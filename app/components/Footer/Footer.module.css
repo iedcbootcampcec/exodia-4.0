@@ -119,8 +119,8 @@
   min-width: 0;
 }
 .label {
-  display: none;
-  margin: 0;
+  display: block;
+  margin: 0 0 0.25rem;
   color: var(--color-text-muted);
   font-size: 0.5rem;
   letter-spacing: 0.12em;
@@ -164,11 +164,18 @@
 }
 .phones {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.phones li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
 }
 .phone {
   display: flex;
@@ -185,6 +192,11 @@
   transition: color 200ms ease;
 }
 .phoneName {
+  white-space: normal;
+}
+.contactEmail {
+  min-height: 0;
+  overflow-wrap: anywhere;
   white-space: normal;
 }
 .phoneCountry {

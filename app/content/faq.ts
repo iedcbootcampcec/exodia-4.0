@@ -12,6 +12,12 @@ export const faq = [
       "College students and technology enthusiasts from across Kerala are welcome to participate.",
   },
   {
+    id: "event-dates",
+    question: "When and where is Exodia 4.0?",
+    answer:
+      "The main event is on 6 and 7 February 2027 at College of Engineering Chengannur.",
+  },
+  {
     id: "learning-stacks",
     question: "What are the major technical stacks?",
     answer:
@@ -28,6 +34,12 @@ export const faq = [
     question: "How can I register?",
     answer:
       "Visit the official Exodia website, explore the events and follow the registration instructions.",
+  },
+  {
+    id: "event-extras",
+    question: "What else can attendees expect?",
+    answer:
+      "The event includes interactive game stalls, challenges, a musical night, cultural programs, carnival activities, a stack talk session, a DJ and a treasure hunt.",
   },
   {
     id: "certificates",

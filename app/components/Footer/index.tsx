@@ -33,19 +33,27 @@ export default function Footer() {
               <span aria-hidden="true">↗</span>
             </a>
             <ul className={styles.phones} aria-label="Exodia contacts">
-              {footerContact.phones.map((contact) => (
-                <li key={contact.href}>
+              {footerContact.people.map((person) => (
+                <li key={person.phoneHref}>
+                  <span className={styles.phoneName}>{person.name}</span>
+                  {person.email && (
+                    <a
+                      className={`${styles.phone} ${styles.contactEmail}`}
+                      href={`mailto:${person.email}`}
+                    >
+                      {person.email}
+                    </a>
+                  )}
                   <a
                     className={styles.phone}
-                    href={contact.href}
-                    aria-label={`Call ${contact.name}: ${footerContact.phoneCountry} ${contact.label}`}
+                    href={person.phoneHref}
+                    aria-label={`Call ${person.name}: ${footerContact.phoneCountry} ${person.phone}`}
                   >
-                    <span className={styles.phoneName}>{contact.name}</span>
                     <span>
                       <span className={styles.phoneCountry}>
                         {footerContact.phoneCountry}
                       </span>{" "}
-                      {contact.label}
+                      {person.phone}
                     </span>
                   </a>
                 </li>

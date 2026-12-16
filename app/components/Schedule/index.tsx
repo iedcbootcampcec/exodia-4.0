@@ -1,4 +1,5 @@
-import { scheduleDays } from "@/app/content/schedule";
+import { programmeSections, scheduleDays } from "@/app/content/schedule";
+import PaperMotion from "./PaperMotion";
 import styles from "./Schedule.module.css";
 
 export default function Schedule() {
@@ -9,7 +10,7 @@ export default function Schedule() {
       aria-labelledby="schedule-heading"
       tabIndex={-1}
     >
-      <div className={styles.paper}>
+      <PaperMotion className={styles.paper} motionClassName={styles.fluttering}>
         <header>
           <MastheadRule />
           <p className={styles.edition}>
@@ -32,7 +33,7 @@ export default function Schedule() {
           </p>
         </div>
 
-        <div className={styles.days}>
+        <div className={styles.days} role="group" aria-label="Main event dates">
           {scheduleDays.map(({ number, dateTime, dateLabel, sessions }) => (
             <div className={styles.day} key={number}>
               <h3 className={styles.dayHeading}>
@@ -52,11 +53,24 @@ export default function Schedule() {
           ))}
         </div>
 
+        <div className={styles.programme} role="group" aria-label="Event programme">
+          {programmeSections.map(({ title, items }) => (
+            <div className={styles.day} key={title}>
+              <h3 className={styles.dayHeading}>{title}</h3>
+              <ul className={styles.sessions}>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
         <p className={styles.notice}>
           <span aria-hidden="true">◆</span>
           Detailed session timings and venue allocations will be announced soon.
         </p>
-      </div>
+      </PaperMotion>
     </section>
   );
 }
@@ -98,6 +112,46 @@ function MastheadTitle() {
       aria-label="The Exodia Prophet"
     >
       <defs>
+        <linearGradient
+          id="schedule-prophet-gold"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="710"
+          y2="0"
+        >
+          <stop offset="0" stopColor="currentColor" />
+          <stop offset="0.36" stopColor="currentColor" />
+          <stop offset="0.46" stopColor="#a77b35" />
+          <stop offset="0.5" stopColor="#fff0ba" />
+          <stop offset="0.54" stopColor="#a77b35" />
+          <stop offset="0.64" stopColor="currentColor" />
+          <stop offset="1" stopColor="currentColor" />
+          <animateTransform
+            className={styles.prophetShimmer}
+            attributeName="gradientTransform"
+            type="translate"
+            values="-710 0;710 0"
+            dur="4.6s"
+            repeatCount="indefinite"
+          />
+        </linearGradient>
+        <linearGradient
+          id="schedule-prophet-static-gold"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="710"
+          y2="0"
+        >
+          <stop offset="0" stopColor="currentColor" />
+          <stop offset="0.36" stopColor="currentColor" />
+          <stop offset="0.46" stopColor="#a77b35" />
+          <stop offset="0.5" stopColor="#fff0ba" />
+          <stop offset="0.54" stopColor="#a77b35" />
+          <stop offset="0.64" stopColor="currentColor" />
+          <stop offset="1" stopColor="currentColor" />
+        </linearGradient>
         <filter id="schedule-press-ink">
           <feTurbulence
             type="fractalNoise"
@@ -127,7 +181,7 @@ function MastheadTitle() {
         />
       </defs>
       <g
-        fill="currentColor"
+        className={styles.prophetInk}
         filter="url(#schedule-press-ink)"
         fillRule="evenodd"
       >

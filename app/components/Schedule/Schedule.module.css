@@ -18,6 +18,7 @@
   padding: clamp(0.875rem, 3vw, 1.875rem);
   padding-bottom: calc(clamp(0.875rem, 3vw, 1.875rem) + 0.375rem);
   color: var(--ink);
+  transform-origin: 50% 5%;
   filter: drop-shadow(
     0 1.25rem 2rem color-mix(in srgb, var(--color-void) 42%, transparent)
   );
@@ -173,6 +174,11 @@
   border-top: 1px solid var(--rule);
 }
 
+.programme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .dayHeading {
   display: flex;
   flex-wrap: wrap;
@@ -225,6 +231,47 @@
   line-height: 1.5;
 }
 
+.fluttering {
+  animation: paper-swing 2.4s ease-in-out 2 both;
+}
+
+@keyframes paper-swing {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  35% {
+    transform: rotate(3deg) skewY(1deg) translateY(-0.75rem);
+  }
+
+  68% {
+    transform: rotate(-1deg) skewY(-0.4deg) translateY(0.25rem);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.prophetInk {
+  fill: url(#schedule-prophet-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluttering {
+    animation: none;
+  }
+
+  .prophetShimmer {
+    display: none;
+  }
+
+  .prophetInk {
+    fill: url(#schedule-prophet-static-gold);
+    filter: url(#schedule-press-ink) drop-shadow(0 0 3px rgb(212 166 74 / 70%));
+  }
+}
+
 @media (min-width: 640px) {
   .frontPage {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -239,6 +286,10 @@
   .days {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .programme {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .day:first-child {
