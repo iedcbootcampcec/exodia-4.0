@@ -27,41 +27,6 @@ export default function Footer() {
               Come curious. <span>Leave extraordinary.</span>
             </h2>
           </div>
-          <div className={styles.contact} data-footer-reveal>
-            <p className={styles.label}>A question. An idea. A hello.</p>
-            <a className={styles.email} href={`mailto:${footerContact.email}`}>
-              {footerContact.email}
-              <span aria-hidden="true">↗</span>
-            </a>
-            <ul className={styles.phones} aria-label="Exodia contacts">
-              {footerContact.people.map((person) => (
-                <li key={person.phoneHref}>
-                  <span className={styles.phoneName}>{person.name}</span>
-                  {person.email && (
-                    <a
-                      className={`${styles.phone} ${styles.contactEmail}`}
-                      href={`mailto:${person.email}`}
-                      aria-label={`Email ${person.name}: ${person.email}`}
-                    >
-                      {person.email}
-                    </a>
-                  )}
-                  <a
-                    className={styles.phone}
-                    href={person.phoneHref}
-                    aria-label={`Call ${person.name}: ${footerContact.phoneCountry} ${person.phone}`}
-                  >
-                    <span>
-                      <span className={styles.phoneCountry}>
-                        {footerContact.phoneCountry}
-                      </span>{" "}
-                      {person.phone}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
           <div className={styles.action} data-footer-reveal>
             <Magnet maxOffset={6}>
               <Link
@@ -82,7 +47,7 @@ export default function Footer() {
             </Magnet>
             <div className={styles.actionLinks}>
               <Link className={styles.ticketLink} href="/ticket">
-                Find your ticket ↗
+                Find your ticket <span aria-hidden="true">↗</span>
               </Link>
               <a
                 className={styles.ticketLink}
@@ -92,6 +57,43 @@ export default function Footer() {
                 Download student brochure <span aria-hidden="true">↓</span>
               </a>
             </div>
+          </div>
+          <div className={styles.contact} data-footer-reveal>
+            <p className={styles.label}>A question. An idea. A hello.</p>
+            <a className={styles.email} href={`mailto:${footerContact.email}`}>
+              {footerContact.email}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <ul className={styles.phones} aria-label="Exodia contacts">
+              {footerContact.people.map((person) => (
+                <li key={person.phoneHref}>
+                  <span className={styles.phoneName}>{person.name}</span>
+                  <div className={styles.contactLinks}>
+                    {person.email && (
+                      <a
+                        className={styles.contactEmail}
+                        href={`mailto:${person.email}`}
+                        aria-label={`Email ${person.name}: ${person.email}`}
+                      >
+                        {person.email}
+                      </a>
+                    )}
+                    <a
+                      className={styles.phone}
+                      href={person.phoneHref}
+                      aria-label={`Call ${person.name}: ${footerContact.phoneCountry} ${person.phone}`}
+                    >
+                      <span>
+                        <span className={styles.phoneCountry}>
+                          {footerContact.phoneCountry}
+                        </span>{" "}
+                        {person.phone}
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
