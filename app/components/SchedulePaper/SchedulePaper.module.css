@@ -1,0 +1,115 @@
+.paper {
+  --newsprint: #e4d0ad;
+  --newsprint-light: #f2e3c7;
+  --newsprint-edge: #9e754e;
+  --ink: #30271d;
+  --soft-ink: color-mix(in srgb, var(--ink) 86%, var(--newsprint));
+  --rule: color-mix(in srgb, var(--ink) 53%, transparent);
+  --tear-depth: clamp(0.625rem, 1.9vw, 1.5rem);
+  position: relative;
+  isolation: isolate;
+  width: min(100% - clamp(1.5rem, 8vw, 6rem), 52rem);
+  margin-inline: auto;
+  padding: clamp(0.875rem, 3vw, 1.875rem);
+  padding-bottom: calc(clamp(0.875rem, 3vw, 1.875rem) + 0.375rem);
+  color: var(--ink);
+  transform-origin: 50% 5%;
+  filter: drop-shadow(
+    0 1.25rem 2rem color-mix(in srgb, var(--color-void) 42%, transparent)
+  );
+}
+
+.paper::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 22% 12%,
+      color-mix(in srgb, var(--newsprint-light) 68%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 87% 81%,
+      color-mix(in srgb, var(--newsprint-edge) 28%, transparent),
+      transparent 45%
+    ),
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--newsprint-edge) 42%, transparent),
+      transparent 16% 78%,
+      color-mix(in srgb, var(--newsprint-edge) 40%, transparent)
+    ),
+    url("/assets/stack/paper-grain.webp") center / 10rem,
+    url("/assets/stack/paper-grain.webp") top left / 22rem,
+    var(--newsprint);
+  background-blend-mode:
+    soft-light, multiply, multiply, multiply, multiply, normal;
+  clip-path: polygon(
+    0 4px,
+    12% 1px,
+    23% 3px,
+    37% 0,
+    48% 3px,
+    68% 1px,
+    85% 4px,
+    100% 2px,
+    calc(100% - 3px) 23%,
+    100% 37%,
+    calc(100% - 5px) 51%,
+    100% 73%,
+    calc(100% - 2px) calc(100% - 3px),
+    96% 100%,
+    93% calc(100% - 2px),
+    88% calc(100% - 1px),
+    85% calc(100% - 6px),
+    83% calc(100% - var(--tear-depth) + 6px),
+    81% calc(100% - var(--tear-depth)),
+    79% calc(100% - var(--tear-depth) + 2px),
+    77% calc(100% - var(--tear-depth) + 1px),
+    74% calc(100% - var(--tear-depth) + 6px),
+    71% calc(100% - 8px),
+    68% calc(100% - 6px),
+    64% calc(100% - 1px),
+    56% calc(100% - 2px),
+    41% calc(100% - 4px),
+    35% calc(100% - 1px),
+    22% calc(100% - 6px),
+    15% calc(100% - 2px),
+    6% calc(100% - 5px),
+    0 100%,
+    3px 82%,
+    0 59%,
+    3px 46%,
+    0 22%
+  );
+  content: "";
+}
+
+.fluttering {
+  animation: paper-swing 2.4s ease-in-out 2 both;
+}
+
+@keyframes paper-swing {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  35% {
+    transform: rotate(3deg) skewY(1deg) translateY(-0.75rem);
+  }
+
+  68% {
+    transform: rotate(-1deg) skewY(-0.4deg) translateY(0.25rem);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluttering {
+    animation: none;
+  }
+}

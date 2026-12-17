@@ -1,4 +1,5 @@
 import About from "@/app/components/About";
+import BrochureCallout from "@/app/components/BrochureCallout";
 import Faq from "@/app/components/Faq";
 import Footer from "@/app/components/Footer";
 import Hero from "@/app/components/Hero";
@@ -17,6 +18,7 @@ export default function Home() {
         <About />
         <Stacks />
         <Schedule />
+        <BrochureCallout />
         <Glimpses />
         <Faq />
       </main>

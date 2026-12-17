@@ -1,9 +1,10 @@
 .footer {
+  --footer-padding-block: clamp(0.5rem, 1.6svh, 1.25rem);
   position: relative;
-  height: 40svh;
+  min-height: 40svh;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(0.5rem, 1.6svh, 1.25rem) 0;
+  padding-block: var(--footer-padding-block);
   background: var(--color-background);
 }
 .footer:focus {
@@ -48,10 +49,13 @@
 }
 .inner {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
   width: min(100% - 3rem, 74rem);
-  height: 100%;
+  min-height: calc(
+    40svh - var(--footer-padding-block) - var(--footer-padding-block)
+  );
   margin: 0 auto;
+  align-content: space-between;
 }
 .content {
   display: grid;
@@ -119,8 +123,8 @@
   min-width: 0;
 }
 .label {
-  display: none;
-  margin: 0;
+  display: block;
+  margin: 0 0 0.25rem;
   color: var(--color-text-muted);
   font-size: 0.5rem;
   letter-spacing: 0.12em;
@@ -164,11 +168,18 @@
 }
 .phones {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.phones li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
 }
 .phone {
   display: flex;
@@ -185,6 +196,13 @@
   transition: color 200ms ease;
 }
 .phoneName {
+  color: var(--color-cameo);
+  font-size: 0.625rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+.contactEmail {
+  overflow-wrap: anywhere;
   white-space: normal;
 }
 .phoneCountry {
@@ -382,6 +400,9 @@
   .phone {
     font-size: 0.5625rem;
   }
+  .phoneName {
+    font-size: 0.5625rem;
+  }
 }
 @media (min-width: 900px) {
   .inner {
@@ -413,6 +434,9 @@
     gap: 1rem;
   }
   .phone {
+    font-size: 0.6875rem;
+  }
+  .phoneName {
     font-size: 0.6875rem;
   }
   .phoneCountry {
@@ -449,8 +473,7 @@
 }
 @media (max-height: 600px) {
   .footer {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    --footer-padding-block: 0.5rem;
   }
   .content {
     gap: 0.25rem 1rem;
@@ -550,11 +573,17 @@
     transform: none;
   }
 }
+.actionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+}
 .ticketLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 0.25rem;
   color: var(--color-gold);
   font-size: var(--font-size-caption);
   text-underline-offset: 4px;

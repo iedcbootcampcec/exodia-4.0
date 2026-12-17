@@ -1,6 +1,7 @@
 import FooterMotion from "@/app/components/FooterMotion";
 import Link from "next/link";
 import Magnet from "@/app/components/Magnet";
+import { brochureDocument } from "@/app/content/brochure";
 import { footerContact, footerSocials } from "@/app/content/footer";
 import styles from "./Footer.module.css";
 
@@ -33,19 +34,28 @@ export default function Footer() {
               <span aria-hidden="true">↗</span>
             </a>
             <ul className={styles.phones} aria-label="Exodia contacts">
-              {footerContact.phones.map((contact) => (
-                <li key={contact.href}>
+              {footerContact.people.map((person) => (
+                <li key={person.phoneHref}>
+                  <span className={styles.phoneName}>{person.name}</span>
+                  {person.email && (
+                    <a
+                      className={`${styles.phone} ${styles.contactEmail}`}
+                      href={`mailto:${person.email}`}
+                      aria-label={`Email ${person.name}: ${person.email}`}
+                    >
+                      {person.email}
+                    </a>
+                  )}
                   <a
                     className={styles.phone}
-                    href={contact.href}
-                    aria-label={`Call ${contact.name}: ${footerContact.phoneCountry} ${contact.label}`}
+                    href={person.phoneHref}
+                    aria-label={`Call ${person.name}: ${footerContact.phoneCountry} ${person.phone}`}
                   >
-                    <span className={styles.phoneName}>{contact.name}</span>
                     <span>
                       <span className={styles.phoneCountry}>
                         {footerContact.phoneCountry}
                       </span>{" "}
-                      {contact.label}
+                      {person.phone}
                     </span>
                   </a>
                 </li>
@@ -70,9 +80,18 @@ export default function Footer() {
                 </span>
               </Link>
             </Magnet>
-            <Link className={styles.ticketLink} href="/ticket">
-              Find your ticket ↗
-            </Link>
+            <div className={styles.actionLinks}>
+              <Link className={styles.ticketLink} href="/ticket">
+                Find your ticket ↗
+              </Link>
+              <a
+                className={styles.ticketLink}
+                href={brochureDocument.href}
+                download={brochureDocument.filename}
+              >
+                Download student brochure <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
         </div>
 

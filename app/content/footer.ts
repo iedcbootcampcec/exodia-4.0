@@ -1,21 +1,24 @@
 export const footerContact = {
   email: "exodiacec@gmail.com",
   phoneCountry: "+91",
-  phones: [
-    {
-      name: "Blessy Stephen",
-      label: "77368 59869",
-      href: "tel:+917736859869",
-    },
+  people: [
     {
       name: "Divyalakshmi",
-      label: "99613 21024",
-      href: "tel:+919961321024",
+      email: "chn24bt377@ceconline.edu",
+      phone: "99613 21024",
+      phoneHref: "tel:+919961321024",
     },
     {
       name: "Lisha Jins",
-      label: "75920 39087",
-      href: "tel:+917592039087",
+      email: "chn24bt053@ceconline.edu",
+      phone: "75920 39087",
+      phoneHref: "tel:+917592039087",
+    },
+    {
+      name: "Sarin M S",
+      email: "chn24bt593@ceconline.edu",
+      phone: "6282629447",
+      phoneHref: "tel:+916282629447",
     },
   ],
 } as const;

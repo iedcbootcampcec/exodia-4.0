@@ -13,6 +13,7 @@ const highlights = [
   "Develop Technical Skills",
   "Collaborate and Create",
   "Discover New Possibilities",
+  "Inspire Future Ideas",
 ];
 
 const stats = [
@@ -48,6 +49,9 @@ export default function About() {
             <p className={styles.tagline} data-about-reveal>
               Beyond Learning. Into Innovation.
             </p>
+            <p className={styles.eventDetails} data-about-reveal>
+              6 & 7 February 2027 · College of Engineering Chengannur
+            </p>
             <p className={styles.lead} data-about-copy>
               {introduction.split(" ").map((word, index) => (
                 <span key={`${word}-${index}`}>
@@ -67,7 +71,9 @@ export default function About() {
             </p>
             <p className={styles.description} data-about-reveal>
               More than just a technical event, EXODIA is a celebration of
-              innovation, collaboration and continuous learning.
+              innovation, collaboration and continuous learning. Through
+              mentor-led workshops, attendees build practical knowledge and
+              explore creative approaches to real-world challenges.
             </p>
             <p className={styles.slogan} data-about-reveal>
               Three Tech Stacks. Two Days. Endless Possibilities.
