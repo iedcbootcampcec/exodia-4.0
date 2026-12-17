@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: { agentUpgrade: "security" },
   headers() {
     const headers = [
       { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
