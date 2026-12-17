@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Exodia 4.0",
-  title: "Exodia '27'",
+  title: "Exodia '27",
   description:
     "Join Exodia 4.0, the All Kerala Technical Learning Gala, on 6 and 7 February 2027 at College of Engineering Chengannur.",
   url: "https://exodiacec.live",
