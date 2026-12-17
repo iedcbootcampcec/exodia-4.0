@@ -23,9 +23,6 @@ export default function BrochureCallout() {
             <h2 className={styles.title} id="brochure-callout-title">
               Student <span>brochure.</span>
             </h2>
-            <span className={styles.meta}>
-              10 pages · {brochureDocument.sizeLabel} PDF
-            </span>
           </div>
 
           <p className={styles.description}>
