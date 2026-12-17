@@ -72,8 +72,9 @@ export default function BrochureCodex({
   useEffect(() => {
     let cancelled = false;
     for (const offset of [-1, 1, 2]) {
-      const neighbor =
-        pages[(activeIndex + offset + pages.length) % pages.length];
+      const neighborIndex = activeIndex + offset;
+      if (neighborIndex < 0 || neighborIndex >= pages.length) continue;
+      const neighbor = pages[neighborIndex];
       if (preloadedRef.current.has(neighbor.src)) continue;
       preloadedRef.current.add(neighbor.src);
       const img = new window.Image();
@@ -104,7 +105,8 @@ export default function BrochureCodex({
   }, []);
 
   const turnToPage = (targetIndex: number, explicitDirection?: 1 | -1) => {
-    const normalized = (targetIndex + pages.length) % pages.length;
+    if (targetIndex < 0 || targetIndex >= pages.length) return;
+    const normalized = targetIndex;
     if (normalized === activeIndex) return;
 
     const direction: 1 | -1 =
@@ -327,28 +329,32 @@ export default function BrochureCodex({
         </nav>
 
         <div className={styles.stageControls}>
-          <button
-            className={styles.navButton}
-            type="button"
-            onClick={() => turnToPage(activeIndex - 1, -1)}
-            aria-label="Previous brochure page"
-          >
-            <span className={styles.navArrow} aria-hidden="true">
-              ←
-            </span>
-            <span>Previous</span>
-          </button>
-          <button
-            className={styles.navButton}
-            type="button"
-            onClick={() => turnToPage(activeIndex + 1, 1)}
-            aria-label="Next brochure page"
-          >
-            <span>Next</span>
-            <span className={styles.navArrow} aria-hidden="true">
-              →
-            </span>
-          </button>
+          {activeIndex > 0 && (
+            <button
+              className={styles.navButton}
+              type="button"
+              onClick={() => turnToPage(activeIndex - 1, -1)}
+              aria-label="Previous brochure page"
+            >
+              <span className={styles.navArrow} aria-hidden="true">
+                ←
+              </span>
+              <span>Previous</span>
+            </button>
+          )}
+          {activeIndex < pages.length - 1 && (
+            <button
+              className={styles.navButton}
+              type="button"
+              onClick={() => turnToPage(activeIndex + 1, 1)}
+              aria-label="Next brochure page"
+            >
+              <span>Next</span>
+              <span className={styles.navArrow} aria-hidden="true">
+                →
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -439,18 +445,22 @@ export default function BrochureCodex({
               className={styles.lightboxNav}
               aria-label="Browse brochure pages"
             >
-              <button
-                type="button"
-                onClick={() => turnToPage(activeIndex - 1, -1)}
-              >
-                <span aria-hidden="true">←</span>Previous
-              </button>
-              <button
-                type="button"
-                onClick={() => turnToPage(activeIndex + 1, 1)}
-              >
-                Next<span aria-hidden="true">→</span>
-              </button>
+              {activeIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={() => turnToPage(activeIndex - 1, -1)}
+                >
+                  <span aria-hidden="true">←</span>Previous
+                </button>
+              )}
+              {activeIndex < pages.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => turnToPage(activeIndex + 1, 1)}
+                >
+                  Next<span aria-hidden="true">→</span>
+                </button>
+              )}
             </nav>
           </div>
         )}
