@@ -20,7 +20,10 @@ export default function ProphetShimmer() {
     const ink = document.getElementById("schedule-prophet-ink");
     if (!ink) return;
 
+    const section = ink.closest("section");
+    let sectionVisible = !section || !("IntersectionObserver" in window);
     let animationStarted = false;
+
     const updateAnimation = () => {
       if (motionPreference.matches) {
         ink.setAttribute("fill", "url(#schedule-prophet-static-gold)");
@@ -30,13 +33,34 @@ export default function ProphetShimmer() {
       }
 
       ink.setAttribute("fill", "url(#schedule-prophet-gold)");
-      animation.beginElement();
-      animationStarted = true;
+      if (sectionVisible && !animationStarted) {
+        animation.beginElement();
+        animationStarted = true;
+      } else if (!sectionVisible && animationStarted) {
+        animation.endElement();
+        animationStarted = false;
+      }
     };
 
+    const observer = section
+      ? new IntersectionObserver(
+          ([entry]) => {
+            sectionVisible = entry.isIntersecting;
+            updateAnimation();
+          },
+          { rootMargin: "120px 0px" },
+        )
+      : null;
+
+    if (section) observer?.observe(section);
     updateAnimation();
     motionPreference.addEventListener("change", updateAnimation);
-    return () => motionPreference.removeEventListener("change", updateAnimation);
+
+    return () => {
+      observer?.disconnect();
+      motionPreference.removeEventListener("change", updateAnimation);
+      if (animationStarted) animation.endElement();
+    };
   }, []);
 
   return (

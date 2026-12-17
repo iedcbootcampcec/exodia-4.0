@@ -6,7 +6,7 @@ export default function BrochureCallout() {
   return (
     <aside className={styles.section} aria-labelledby="brochure-callout-title">
       <div className={styles.inner}>
-        <Link className={styles.card} href="/brochure">
+        <div className={styles.card}>
           <span className={styles.coverFrame} aria-hidden="true">
             <Image
               className={styles.coverImage}
@@ -30,21 +30,17 @@ export default function BrochureCallout() {
             Event overview, three technical stacks, past highlights, and
             coordinator contacts.
           </p>
+        </div>
 
-          <span className={styles.cta}>
-            <span className={styles.ctaLabel}>Read brochure</span>
-            <span className={styles.ctaDisc} aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-              <svg
-                className={styles.arrowCopy}
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </span>
+        <Link className={styles.cta} href="/brochure">
+          <span className={styles.ctaLabel}>Read brochure</span>
+          <span className={styles.ctaDisc} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+            <svg className={styles.arrowCopy} viewBox="0 0 24 24" fill="none">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
           </span>
         </Link>
       </div>

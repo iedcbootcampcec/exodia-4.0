@@ -39,6 +39,7 @@ export default function BrochureCodex({
   const preloadedRef = useRef<Set<string>>(new Set());
   const pointerStartXRef = useRef<number | null>(null);
   const suppressOpenRef = useRef(false);
+  const sheetImageRef = useRef<HTMLImageElement>(null);
 
   const active = pages[activeIndex];
   const outgoing = flipState ? pages[flipState.outgoingIndex] : null;
@@ -141,14 +142,18 @@ export default function BrochureCodex({
     setIsLightboxOpen(true);
   };
 
-  const basePage =
-    flipState?.direction === -1 && outgoing ? outgoing : active;
+  const basePage = flipState?.direction === -1 && outgoing ? outgoing : active;
   const turningPage =
     flipState?.direction === 1
       ? outgoing
       : flipState?.direction === -1
         ? active
         : null;
+
+  useEffect(() => {
+    const image = sheetImageRef.current;
+    if (image?.complete && image.naturalWidth > 0) markLoaded(basePage.src);
+  }, [basePage.src]);
 
   return (
     <div className={styles.viewer}>
@@ -250,6 +255,7 @@ export default function BrochureCodex({
               <Image
                 key={basePage.id}
                 className={`${styles.sheetImage} ${basePage.id === active.id && !isImageLoaded ? styles.imagePending : ""}`}
+                ref={sheetImageRef}
                 src={basePage.src}
                 alt={basePage.alt}
                 width={basePage.width}
