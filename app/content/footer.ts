@@ -3,12 +3,6 @@ export const footerContact = {
   phoneCountry: "+91",
   people: [
     {
-      name: "Blessy Stephen",
-      email: null,
-      phone: "77368 59869",
-      phoneHref: "tel:+917736859869",
-    },
-    {
       name: "Divyalakshmi",
       email: "chn24bt377@ceconline.edu",
       phone: "99613 21024",
