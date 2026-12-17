@@ -248,22 +248,13 @@
   }
 }
 
-.prophetInk {
-  fill: url(#schedule-prophet-gold);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fluttering {
     animation: none;
   }
 
-  .prophetShimmer {
-    display: none;
-  }
-
   .prophetInk {
-    fill: url(#schedule-prophet-static-gold);
-    filter: url(#schedule-press-ink) drop-shadow(0 0 3px rgb(212 166 74 / 70%));
+    filter: drop-shadow(0 0 3px rgb(212 166 74 / 70%));
   }
 }
 

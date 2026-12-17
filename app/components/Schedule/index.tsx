@@ -1,5 +1,6 @@
 import { scheduleDays } from "@/app/content/schedule";
 import PaperMotion from "./PaperMotion";
+import ProphetShimmer from "./ProphetShimmer";
 import styles from "./Schedule.module.css";
 
 export default function Schedule() {
@@ -114,14 +115,7 @@ function MastheadTitle() {
           <stop offset="0.54" stopColor="#a77b35" />
           <stop offset="0.64" stopColor="currentColor" />
           <stop offset="1" stopColor="currentColor" />
-          <animateTransform
-            className={styles.prophetShimmer}
-            attributeName="gradientTransform"
-            type="translate"
-            values="-710 0;710 0"
-            dur="4.6s"
-            repeatCount="indefinite"
-          />
+          <ProphetShimmer />
         </linearGradient>
         <linearGradient
           id="schedule-prophet-static-gold"
@@ -168,7 +162,9 @@ function MastheadTitle() {
         />
       </defs>
       <g
+        id="schedule-prophet-ink"
         className={styles.prophetInk}
+        fill="url(#schedule-prophet-static-gold)"
         filter="url(#schedule-press-ink)"
         fillRule="evenodd"
       >

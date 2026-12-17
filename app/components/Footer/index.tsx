@@ -40,6 +40,7 @@ export default function Footer() {
                     <a
                       className={`${styles.phone} ${styles.contactEmail}`}
                       href={`mailto:${person.email}`}
+                      aria-label={`Email ${person.name}: ${person.email}`}
                     >
                       {person.email}
                     </a>
