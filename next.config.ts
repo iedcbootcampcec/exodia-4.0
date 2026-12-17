@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { brochureDocument } from "@/app/content/brochure";
 
 const nextConfig: NextConfig = {
   experimental: { agentUpgrade: "security" },
@@ -9,10 +10,21 @@ const nextConfig: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "no-referrer" },
     ];
-    return ["/register", "/ticket", "/campus-ambassadors"].map((source) => ({
-      source,
-      headers,
-    }));
+    return [
+      ...["/register", "/ticket", "/campus-ambassadors"].map((source) => ({
+        source,
+        headers,
+      })),
+      {
+        source: brochureDocument.href,
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: `attachment; filename="${brochureDocument.filename}"`,
+          },
+        ],
+      },
+    ];
   },
 };
 

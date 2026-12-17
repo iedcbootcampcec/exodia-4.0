@@ -1,6 +1,5 @@
 import { scheduleDays } from "@/app/content/schedule";
-import PaperMotion from "./PaperMotion";
-import ProphetShimmer from "./ProphetShimmer";
+import SchedulePaper from "@/app/components/SchedulePaper";
 import styles from "./Schedule.module.css";
 
 export default function Schedule() {
@@ -11,7 +10,7 @@ export default function Schedule() {
       aria-labelledby="schedule-heading"
       tabIndex={-1}
     >
-      <PaperMotion className={styles.paper} motionClassName={styles.fluttering}>
+      <SchedulePaper>
         <header>
           <MastheadRule />
           <p className={styles.edition}>
@@ -58,7 +57,7 @@ export default function Schedule() {
           <span aria-hidden="true">◆</span>
           Detailed session timings and venue allocations will be announced soon.
         </p>
-      </PaperMotion>
+      </SchedulePaper>
     </section>
   );
 }
@@ -115,7 +114,15 @@ function MastheadTitle() {
           <stop offset="0.54" stopColor="#a77b35" />
           <stop offset="0.64" stopColor="currentColor" />
           <stop offset="1" stopColor="currentColor" />
-          <ProphetShimmer />
+          <animateTransform
+            id="schedule-prophet-shimmer"
+            attributeName="gradientTransform"
+            type="translate"
+            values="-710 0;710 0"
+            dur="4.6s"
+            begin="indefinite"
+            repeatCount="indefinite"
+          />
         </linearGradient>
         <linearGradient
           id="schedule-prophet-static-gold"

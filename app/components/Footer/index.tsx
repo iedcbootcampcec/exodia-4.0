@@ -1,6 +1,7 @@
 import FooterMotion from "@/app/components/FooterMotion";
 import Link from "next/link";
 import Magnet from "@/app/components/Magnet";
+import { brochureDocument } from "@/app/content/brochure";
 import { footerContact, footerSocials } from "@/app/content/footer";
 import styles from "./Footer.module.css";
 
@@ -83,9 +84,13 @@ export default function Footer() {
               <Link className={styles.ticketLink} href="/ticket">
                 Find your ticket ↗
               </Link>
-              <Link className={styles.ticketLink} href="/brochure">
-                Student brochure ↗
-              </Link>
+              <a
+                className={styles.ticketLink}
+                href={brochureDocument.href}
+                download={brochureDocument.filename}
+              >
+                Download student brochure <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
         </div>

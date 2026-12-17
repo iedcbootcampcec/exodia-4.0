@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { brochureDocument } from "@/app/content/brochure";
 import styles from "./BrochureCallout.module.css";
 
 export default function BrochureCallout() {
@@ -10,7 +10,7 @@ export default function BrochureCallout() {
           <span className={styles.coverFrame} aria-hidden="true">
             <Image
               className={styles.coverImage}
-              src="/images/brochure/page-01-thumb.webp"
+              src="/images/brochure/cover.webp"
               alt=""
               width={112}
               height={158}
@@ -23,7 +23,9 @@ export default function BrochureCallout() {
             <h2 className={styles.title} id="brochure-callout-title">
               Student <span>brochure.</span>
             </h2>
-            <span className={styles.meta}>10 pages · 1.9 MB PDF</span>
+            <span className={styles.meta}>
+              10 pages · {brochureDocument.sizeLabel} PDF
+            </span>
           </span>
 
           <p className={styles.description}>
@@ -32,17 +34,21 @@ export default function BrochureCallout() {
           </p>
         </div>
 
-        <Link className={styles.cta} href="/brochure">
-          <span className={styles.ctaLabel}>Read brochure</span>
+        <a
+          className={styles.cta}
+          href={brochureDocument.href}
+          download={brochureDocument.filename}
+        >
+          <span className={styles.ctaLabel}>Download brochure</span>
           <span className={styles.ctaDisc} aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M7 17 17 7M7 7h10v10" />
+              <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
             </svg>
             <svg className={styles.arrowCopy} viewBox="0 0 24 24" fill="none">
-              <path d="M7 17 17 7M7 7h10v10" />
+              <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
             </svg>
           </span>
-        </Link>
+        </a>
       </div>
     </aside>
   );

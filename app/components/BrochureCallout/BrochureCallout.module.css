@@ -219,7 +219,7 @@
 }
 
 .ctaDisc .arrowCopy {
-  transform: translate(-150%, 150%);
+  transform: translateY(-150%);
   opacity: 0;
 }
 
@@ -228,7 +228,7 @@
 }
 
 .cta:is(:hover, :focus-visible) .ctaDisc svg {
-  transform: translate(150%, -150%);
+  transform: translateY(150%);
   opacity: 0;
 }
 
