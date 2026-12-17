@@ -19,36 +19,36 @@ export default function BrochureCallout() {
             />
           </span>
 
-          <span className={styles.head}>
+          <div className={styles.head}>
             <h2 className={styles.title} id="brochure-callout-title">
               Student <span>brochure.</span>
             </h2>
             <span className={styles.meta}>
               10 pages · {brochureDocument.sizeLabel} PDF
             </span>
-          </span>
+          </div>
 
           <p className={styles.description}>
             Event overview, three technical stacks, past highlights, and
             coordinator contacts.
           </p>
-        </div>
 
-        <a
-          className={styles.cta}
-          href={brochureDocument.href}
-          download={brochureDocument.filename}
-        >
-          <span className={styles.ctaLabel}>Download brochure</span>
-          <span className={styles.ctaDisc} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
-            </svg>
-            <svg className={styles.arrowCopy} viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
-            </svg>
-          </span>
-        </a>
+          <a
+            className={styles.cta}
+            href={brochureDocument.href}
+            download={brochureDocument.filename}
+          >
+            <span className={styles.ctaLabel}>Download brochure</span>
+            <span className={styles.ctaDisc} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+              </svg>
+              <svg className={styles.arrowCopy} viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
     </aside>
   );
