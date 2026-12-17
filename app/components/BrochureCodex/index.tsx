@@ -18,7 +18,7 @@ type FlipState = {
   readonly key: number;
 };
 
-const FLIP_DURATION_MS = 760;
+const FLIP_DURATION_MS = 360;
 
 export default function BrochureCodex({
   pages,
@@ -421,50 +421,16 @@ export default function BrochureCodex({
                   </span>
                 )}
                 <Image
-                  key={`lightbox-${basePage.id}`}
-                  className={`${styles.fullImage} ${basePage.id === active.id && !isImageLoaded ? styles.imagePending : ""}`}
-                  src={basePage.src}
-                  alt={basePage.alt}
-                  width={basePage.width}
-                  height={basePage.height}
+                  key={`lightbox-${active.id}`}
+                  className={`${styles.fullImage} ${!isImageLoaded ? styles.imagePending : ""}`}
+                  src={active.src}
+                  alt={active.alt}
+                  width={active.width}
+                  height={active.height}
                   loading="eager"
-                  onLoad={() => markLoaded(basePage.src)}
+                  onLoad={() => markLoaded(active.src)}
                   unoptimized
                 />
-                {flipState && turningPage && (
-                  <div
-                    key={`lightbox-flip-${flipState.key}`}
-                    className={`${styles.flipLeaf} ${
-                      flipState.direction === 1
-                        ? styles.flipForward
-                        : styles.flipBackward
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <Image
-                      className={styles.flipImage}
-                      src={turningPage.src}
-                      alt=""
-                      width={turningPage.width}
-                      height={turningPage.height}
-                      loading="eager"
-                      decoding="async"
-                      unoptimized
-                    />
-                    <span className={styles.leafShade} />
-                  </div>
-                )}
-                {flipState && (
-                  <span
-                    key={`lightbox-shadow-${flipState.key}`}
-                    className={`${styles.spineShadow} ${
-                      flipState.direction === 1
-                        ? styles.spineShadowForward
-                        : styles.spineShadowBackward
-                    }`}
-                    aria-hidden="true"
-                  />
-                )}
               </div>
               <figcaption className={styles.lightboxCaption}>
                 <h2 id="brochure-lightbox-title">{active.title}</h2>
