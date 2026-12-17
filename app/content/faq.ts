@@ -36,12 +36,6 @@ export const faq = [
       "Visit the official Exodia website, explore the events and follow the registration instructions.",
   },
   {
-    id: "event-extras",
-    question: "What else can attendees expect?",
-    answer:
-      "The event includes interactive game stalls, challenges, a musical night, cultural programs, carnival activities, a stack talk session, a DJ and a treasure hunt.",
-  },
-  {
     id: "certificates",
     question: "Will participants receive certificates?",
     answer: "Yes, the participants will receive certificates.",

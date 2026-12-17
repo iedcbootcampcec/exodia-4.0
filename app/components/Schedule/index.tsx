@@ -1,4 +1,4 @@
-import { programmeSections, scheduleDays } from "@/app/content/schedule";
+import { scheduleDays } from "@/app/content/schedule";
 import PaperMotion from "./PaperMotion";
 import styles from "./Schedule.module.css";
 
@@ -47,19 +47,6 @@ export default function Schedule() {
               <ul className={styles.sessions}>
                 {sessions.map((session) => (
                   <li key={session}>{session}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className={styles.programme} role="group" aria-label="Event programme">
-          {programmeSections.map(({ title, items }) => (
-            <div className={styles.day} key={title}>
-              <h3 className={styles.dayHeading}>{title}</h3>
-              <ul className={styles.sessions}>
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>

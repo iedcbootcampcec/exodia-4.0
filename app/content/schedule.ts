@@ -27,24 +27,3 @@ export const scheduleDays = [
     ],
   },
 ] as const;
-
-export const programmeSections = [
-  {
-    title: "Main Event & Hands-On Stacks",
-    items: ["Agentic AI", "Embedded Systems", "Game Development"],
-  },
-  {
-    title: "Carnival & Campus Entertainment",
-    items: [
-      "Interactive game stalls",
-      "Challenges",
-      "Musical night",
-      "Cultural programs",
-      "Carnival activities",
-    ],
-  },
-  {
-    title: "Highlights",
-    items: ["Stack talk session", "DJ", "Treasure hunt"],
-  },
-] as const;

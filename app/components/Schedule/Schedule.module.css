@@ -174,11 +174,6 @@
   border-top: 1px solid var(--rule);
 }
 
-.programme {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .dayHeading {
   display: flex;
   flex-wrap: wrap;
@@ -286,10 +281,6 @@
   .days {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .programme {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .day:first-child {
