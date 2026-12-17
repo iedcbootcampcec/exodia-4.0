@@ -44,7 +44,6 @@ export default function Hero() {
           <span className={styles.titleText}>4.0</span>
         </h1>
         <p className={styles.descriptor}>All Kerala Technical Learning Gala</p>
-        <p className={styles.eventDate}>6 & 7 February 2027</p>
         <HeroSignpost />
       </div>
     </section>
