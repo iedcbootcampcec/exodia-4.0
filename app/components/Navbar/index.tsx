@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { siteConfig } from "@/app/lib/site-config";
 import styles from "./Navbar.module.css";
 
@@ -29,8 +29,43 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDialogElement>(null);
   const closeMenu = () => menuRef.current?.close();
 
+  const openMenu = () => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    delete menu.dataset.navigating;
+    menu.showModal();
+  };
+
+  const navigateFromMenu = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    const hash = event.currentTarget.hash;
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    event.preventDefault();
+    menu.dataset.navigating = "";
+    menu.close();
+
+    // The document can scroll once the dialog releases the top layer.
+    window.requestAnimationFrame(() => {
+      window.location.hash = hash;
+      document.getElementById(hash.slice(1))?.scrollIntoView({
+        behavior: "instant",
+      });
+    });
+  };
+
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onBreakpointChange = () => {
       if (desktop.matches) menuRef.current?.close();
     };
@@ -69,7 +104,7 @@ export default function Navbar() {
         <button
           className={styles.menuToggle}
           type="button"
-          onClick={() => menuRef.current?.showModal()}
+          onClick={openMenu}
           aria-label="Open navigation menu"
           aria-haspopup="dialog"
           aria-controls="mobile-navigation"
@@ -92,7 +127,7 @@ export default function Navbar() {
                 className={styles.menuBrand}
                 href="#home"
                 aria-label="Exodia 4.0 home"
-                onClick={closeMenu}
+                onClick={navigateFromMenu}
               >
                 <span className={styles.menuWordmark} aria-hidden="true">
                   exodia
@@ -141,7 +176,7 @@ export default function Navbar() {
                       <a
                         className={styles.menuLink}
                         href={href}
-                        onClick={closeMenu}
+                        onClick={navigateFromMenu}
                       >
                         <span className={styles.linkNumber} aria-hidden="true">
                           0{index + 1}

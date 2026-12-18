@@ -304,6 +304,10 @@
 .mobileMenu[open]::backdrop {
   background: color-mix(in srgb, var(--color-background) 90%, transparent);
 }
+.mobileMenu[data-navigating],
+.mobileMenu[data-navigating]::backdrop {
+  transition: none;
+}
 :global(html):has(.mobileMenu[open]) {
   overflow: hidden;
 }
