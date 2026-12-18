@@ -1,6 +1,6 @@
 import Image, { getImageProps } from "next/image";
-import Link from "next/link";
 import Particles from "@/app/components/Particles";
+import { siteConfig } from "@/app/lib/site-config";
 import styles from "./Hero.module.css";
 
 const particleColors = [
@@ -222,7 +222,10 @@ function HeroSignpost() {
   return (
     <div className={styles.signpost}>
       <div className={styles.actions} role="group" aria-label="Explore Exodia">
-        <Link className={`${styles.sign} ${styles.register}`} href="/register">
+        <a
+          className={`${styles.sign} ${styles.register}`}
+          href={siteConfig.registrationUrl}
+        >
           <Image
             className={styles.wood}
             src="/images/hero/wooden-signboard.png"
@@ -233,7 +236,7 @@ function HeroSignpost() {
             sizes="(min-width: 768px) 260px, 232px"
           />
           <span className={styles.label}>Register</span>
-        </Link>
+        </a>
         <a className={`${styles.sign} ${styles.about}`} href="#about">
           <Image
             className={styles.wood}

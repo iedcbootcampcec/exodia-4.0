@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import CodeSlots from "@/app/components/CodeSlots";
 import { formatRupees } from "@/app/lib/registration";
+import { siteConfig } from "@/app/lib/site-config";
 import type { RecoveredTicket } from "@/app/lib/ticket-lookup";
 import useTicketLookup from "./useTicketLookup";
 import styles from "./TicketLookup.module.css";
@@ -212,7 +213,7 @@ export default function TicketLookup({
       </div>
       <div className={styles.footer}>
         <Link href="/#contact">Need a hand? Contact the team ↗</Link>
-        <Link href="/register">Register for Exodia ↗</Link>
+        <a href={siteConfig.registrationUrl}>Register for Exodia ↗</a>
       </div>
     </section>
   );
