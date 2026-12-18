@@ -4,6 +4,7 @@ export const siteConfig = {
   description:
     "Join Exodia 4.0, the All Kerala Technical Learning Gala, on 6 and 7 February 2027 at College of Engineering Chengannur.",
   url: "https://exodiacec.live",
+  registrationUrl: "https://tiqet.site/exodia",
   locale: "en_IN",
   themeColor: "#0d0c1a",
   socialImage: {

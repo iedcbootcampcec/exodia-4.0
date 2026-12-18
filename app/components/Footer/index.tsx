@@ -3,6 +3,7 @@ import Link from "next/link";
 import Magnet from "@/app/components/Magnet";
 import { brochureDocument } from "@/app/content/brochure";
 import { footerContact, footerSocials } from "@/app/content/footer";
+import { siteConfig } from "@/app/lib/site-config";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -29,9 +30,9 @@ export default function Footer() {
           </div>
           <div className={styles.action} data-footer-reveal>
             <Magnet maxOffset={6}>
-              <Link
+              <a
                 className={styles.join}
-                href="/register"
+                href={siteConfig.registrationUrl}
                 aria-label="Register for Exodia 4.0"
               >
                 <span className={styles.joinCopy}>
@@ -43,7 +44,7 @@ export default function Footer() {
                     <path d="M5 19L19 5M5 5H19V19" />
                   </svg>
                 </span>
-              </Link>
+              </a>
             </Magnet>
             <div className={styles.actionLinks}>
               <Link className={styles.ticketLink} href="/ticket">
