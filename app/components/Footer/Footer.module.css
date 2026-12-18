@@ -201,7 +201,8 @@
   white-space: nowrap;
 }
 .contactEmail {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 .phoneCountry {
   color: var(--color-text-muted);
@@ -431,6 +432,9 @@
   .phones {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: 0.625rem 1rem;
+  }
+  .contactEmail {
+    font-size: 0.625rem;
   }
   .phone,
   .contactEmail {
