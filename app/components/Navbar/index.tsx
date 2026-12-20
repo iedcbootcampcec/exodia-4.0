@@ -29,13 +29,6 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDialogElement>(null);
   const closeMenu = () => menuRef.current?.close();
 
-  const openMenu = () => {
-    const menu = menuRef.current;
-    if (!menu) return;
-    delete menu.dataset.navigating;
-    menu.showModal();
-  };
-
   const navigateFromMenu = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
       event.button !== 0 ||
@@ -48,20 +41,17 @@ export default function Navbar() {
     }
 
     const hash = event.currentTarget.hash;
+    const section = document.getElementById(hash.slice(1));
     const menu = menuRef.current;
-    if (!menu) return;
+    if (!menu || !section) return;
 
     event.preventDefault();
-    menu.dataset.navigating = "";
     menu.close();
 
-    // The document can scroll once the dialog releases the top layer.
-    window.requestAnimationFrame(() => {
-      window.location.hash = hash;
-      document.getElementById(hash.slice(1))?.scrollIntoView({
-        behavior: "instant",
-      });
-    });
+    // Update the URL without starting a second browser scroll.
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: "instant" });
   };
 
   useEffect(() => {
@@ -104,7 +94,7 @@ export default function Navbar() {
         <button
           className={styles.menuToggle}
           type="button"
-          onClick={openMenu}
+          onClick={() => menuRef.current?.showModal()}
           aria-label="Open navigation menu"
           aria-haspopup="dialog"
           aria-controls="mobile-navigation"

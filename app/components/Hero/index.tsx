@@ -11,7 +11,12 @@ const particleColors = [
 
 export default function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title" id="home">
+    <section
+      className={styles.hero}
+      aria-labelledby="hero-title"
+      id="home"
+      tabIndex={-1}
+    >
       <HeroScenery />
       <div className={styles.frame} aria-hidden="true" />
       <div className={styles.identity}>
