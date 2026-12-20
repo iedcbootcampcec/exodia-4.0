@@ -73,7 +73,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
   }, []);
 
   useEffect(() => {
-    if (isComplete) return;
+    if (isRevealed) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -86,7 +86,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isComplete]);
+  }, [isRevealed]);
 
   useEffect(() => {
     if (phase !== "covered" || !isReady) return;

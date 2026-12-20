@@ -266,6 +266,7 @@
   inset: 0;
   width: 100%;
   max-width: none;
+  height: 100vh;
   height: 100dvh;
   max-height: none;
   margin: 0;
@@ -278,35 +279,14 @@
   color: var(--color-text);
   scrollbar-width: thin;
   scrollbar-color: var(--color-plum) var(--color-background);
-  opacity: 0;
-  pointer-events: none;
-  /* Keep the dialog in the top layer until its exit transition finishes. */
-  transition:
-    opacity 320ms ease 60ms,
-    display 380ms allow-discrete,
-    overlay 380ms allow-discrete;
 }
 .mobileMenu[open] {
-  opacity: 1;
-  pointer-events: auto;
-  transition:
-    opacity 220ms ease,
-    display 380ms allow-discrete,
-    overlay 380ms allow-discrete;
-}
-.mobileMenu::backdrop {
-  background: transparent;
-  transition:
-    background 380ms ease,
-    display 380ms allow-discrete,
-    overlay 380ms allow-discrete;
+  /* Animate entry only so closing immediately releases the page. */
+  transition: opacity 220ms ease;
 }
 .mobileMenu[open]::backdrop {
   background: color-mix(in srgb, var(--color-background) 90%, transparent);
-}
-.mobileMenu[data-navigating],
-.mobileMenu[data-navigating]::backdrop {
-  transition: none;
+  transition: background 380ms ease;
 }
 :global(html):has(.mobileMenu[open]) {
   overflow: hidden;
@@ -689,7 +669,7 @@
   .menuToggle,
   .mobileMenu,
   .mobileMenu[open],
-  .mobileMenu::backdrop,
+  .mobileMenu[open]::backdrop,
   .parchment,
   .menuHat,
   .menuClose svg,
