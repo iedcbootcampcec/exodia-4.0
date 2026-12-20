@@ -94,7 +94,10 @@ export default function Navbar() {
         <button
           className={styles.menuToggle}
           type="button"
-          onClick={() => menuRef.current?.showModal()}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            menuRef.current?.showModal();
+          }}
           aria-label="Open navigation menu"
           aria-haspopup="dialog"
           aria-controls="mobile-navigation"
