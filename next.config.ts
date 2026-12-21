@@ -3,6 +3,15 @@ import { brochureDocument } from "@/app/content/brochure";
 
 const nextConfig: NextConfig = {
   experimental: { agentUpgrade: "security" },
+  redirects() {
+    return [
+      {
+        source: "/redeem-karma",
+        destination: "https://airtable.com/appYC5rV2MkA9FUvU/pagxxUv7hPU9qWHZk/form",
+        permanent: false,
+      },
+    ];
+  },
   headers() {
     const headers = [
       { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
